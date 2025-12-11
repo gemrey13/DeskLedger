@@ -1,0 +1,28 @@
+// tsconfig.seeder.json
+{
+  "compilerOptions": {
+    // Crucial for resolving the TS1259/TS1192 errors
+    "esModuleInterop": true,
+    
+    // Set to modern standards for Node.js scripts
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    
+    "target": "ES2022",
+    
+    // Allow synchronous operations in Node
+    "allowJs": true,
+    "strict": true,
+    "skipLibCheck": true 
+  },
+  "include": [
+    // Include all files needed by the seeder
+    "src/seed/*.ts",
+    "src/types/*.ts" // If your types are here
+  ],
+  "exclude": [
+    // Exclude the main Electron/Vite build files
+    "src/main/**/*", 
+    "src/preload/**/*"
+  ]
+}
